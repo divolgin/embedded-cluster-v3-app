@@ -6,7 +6,6 @@ spec:
   collectors:
     - runPod:
         name: passing-smoke-test
-        namespace: '{{repl Namespace }}'
         timeout: 2m
         podSpec:
           restartPolicy: Never
@@ -19,7 +18,6 @@ spec:
                 - sleep 5; echo pass
     - runPod:
         name: failing-smoke-test
-        namespace: '{{repl Namespace }}'
         timeout: 2m
         podSpec:
           restartPolicy: Never
