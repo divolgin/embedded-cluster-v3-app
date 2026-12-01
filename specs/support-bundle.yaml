@@ -1,0 +1,10 @@
+apiVersion: troubleshoot.sh/v1beta2
+kind: SupportBundle
+metadata:
+  name: release-support-bundle-pr-700
+spec:
+  collectors:
+    - data:
+        name: release-support-bundle-pr-700
+        collectorName: environment.txt
+        data: 'repl{{ ConfigOption "environment" }}'

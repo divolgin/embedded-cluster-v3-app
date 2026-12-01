@@ -1,4 +1,4 @@
-# PR #591 testing requires an EC build containing that change.
+# PR #700 testing requires an EC build containing the release-level SupportBundle fix.
 apiVersion: embeddedcluster.replicated.com/v1beta1
 kind: Config
 metadata:
