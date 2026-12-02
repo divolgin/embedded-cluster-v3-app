@@ -1,0 +1,52 @@
+apiVersion: troubleshoot.sh/v1beta2
+kind: Preflight
+metadata:
+  name: alpine-sleeper-preflight-v1beta2
+spec:
+  collectors:
+    - runPod:
+        name: passing-smoke-test-v1beta2
+        timeout: 2m
+        podSpec:
+          restartPolicy: Never
+          containers:
+            - name: passing-smoke-test-v1beta2
+              image: docker.io/library/postgres:17.11-alpine3.23
+              imagePullPolicy: IfNotPresent
+              command: ["/bin/sh", "-ec"]
+              args:
+                - sleep 5; echo pass
+    - runPod:
+        name: failing-smoke-test-v1beta2
+        timeout: 2m
+        podSpec:
+          restartPolicy: Never
+          containers:
+            - name: failing-smoke-test-v1beta2
+              image: docker.io/library/postgres:17.11-alpine3.23
+              imagePullPolicy: IfNotPresent
+              command: ["/bin/sh", "-ec"]
+              args:
+                - sleep 5; echo fail
+  analyzers:
+    - docString: Passes after a 5-second delay.
+      textAnalyze:
+        checkName: Passing v1beta2 preflight smoke test
+        fileName: passing-smoke-test-v1beta2/passing-smoke-test-v1beta2.log
+        regex: '(?m)^pass$'
+        outcomes:
+          - pass:
+              when: "true"
+              message: Application preflight smoke test passed.
+    - docString: |
+        Title: Failing v1beta2 preflight smoke test
+        This check intentionally fails after a 5-second delay to test
+        application preflight failure handling.
+      textAnalyze:
+        checkName: Failing v1beta2 preflight smoke test
+        fileName: failing-smoke-test-v1beta2/failing-smoke-test-v1beta2.log
+        regex: '(?m)^fail$'
+        outcomes:
+          - fail:
+              when: "true"
+              message: Intentional preflight failure for testing.
