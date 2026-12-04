@@ -14,6 +14,17 @@ metadata:
   name: {{ .Release.Name }}-template-functions
 type: Opaque
 stringData:
+  license_field_signatures: |-
+    {{- with .Values.global }}
+    {{- with .replicated }}
+    {{- range $name, $field := .licenseFields }}
+    [{{ $name }}]
+    {{- range $version, $signature := $field.signature }}
+    {{ $version }}={{ $signature }}
+    {{- end }}
+    {{- end }}
+    {{- end }}
+    {{- end }}
 {{- if not .Values.templateFunctions.secret }}
   fixture: "standalone-helm"
 {{- end }}
